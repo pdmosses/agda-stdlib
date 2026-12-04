@@ -237,6 +237,9 @@ Minor improvements
   of that module to make use of the addition of `Data.List.Base.foldMap` and
   its properties.
 
+* The definitions in `Relation.Binary.Construct.Union` have been made more
+  `Level`-polymorphic.
+
 Deprecated modules
 ------------------
 
@@ -387,6 +390,11 @@ New modules
 * `Data.Product.Nary.NonDependent.Properties` for properties of
   nondependent heterogeneous N-ary products.
 
+* `Data.Rational.ListAction` for sums and products of lists of rational numbers.
+
+* `Data.Rational.ListAction.Properties` for the properties of sums and products
+  of lists of rational numbers.
+
 * A new type of lists that grow on the right.
   This is typically useful to model contexts of typing rules
   or type accumulators that need to be reversed in the base case.
@@ -462,6 +470,15 @@ Additions to existing modules
   x-ε≈x : RightIdentity ε _-_
   ```
 
+* In `Algebra.Properties.Monoid.Divisibility`:
+  ```agda
+  ∣ʳ-∥-reflexive : _∥_ ⇒ _∣ʳ_
+  ∣ʳ-∥-antisym : Antisymmetric _∥_ _∣ʳ_
+  ∣ʳ-∥-isPreorder : IsPreorder _∥_ _∣ʳ_
+  ∣ʳ-∥-isPartialOrder : IsPartialOrder _∥_ _∣ʳ_
+  ∣ʳ-∥-Poset : Poset _ _ _
+  ```
+
 * In `Algebra.Properties.RingWithoutOne`:
   ```agda
   x-0#≈x : RightIdentity 0# _-_
@@ -523,6 +540,18 @@ Additions to existing modules
 * In `Data.Integer.GCD`:
   ```agda
   gcd[i,i]≡∣i∣ : ∀ i → gcd i i ≡ + ∣i∣
+  ```
+
+* In `Data.Integer.Properites`:
+  ```agda
+  positive? : Decidable Positive
+  positive-irrelevant : Irrelevant Positive
+  nonPositive? : Decidable NonPositive
+  nonPositive-irrelevant : Irrelevant NonPositive
+  negative? : Decidable Negative
+  negative-irrelevant : Irrelevant Negative
+  nonNegative? : Decidable NonNegative
+  nonNegative-irrelevant : Irrelevant NonNegative
   ```
 
 * In `Data.List.Base`:
@@ -597,6 +626,8 @@ Additions to existing modules
 
 * In `Data.Nat.Properties`:
   ```agda
+  nonZero-irrelevant : Irrelevant NonZero
+  nonTrivial-irrelevant : Irrelevant NonTrivial
   m≢0⇒m+n≢0     : ∀ m n .{{_ : NonZero m}} → NonZero (m + n)
   n≢0⇒m+n≢0     : ∀ m n .{{_ : NonZero n}} → NonZero (m + n)
   m≢0∧n≢0⇒m+n≢0 : ∀ m .{{_ : NonZero m}} n .{{_ : NonZero n}} → NonZero (m + n)
@@ -629,6 +660,14 @@ Additions to existing modules
   n/n≡1 : ∀ (n : ℕ) .{{_ : ℕ.NonZero n}} → + n / n ≡ 1ℚ
   -i/n≡-[i/n] : ∀ (i : ℤ) (n : ℕ) .{{_ : ℕ.NonZero n}} →
                 ℤ.- i / n ≡ - (i / n)
+  positive? : Decidable Positive
+  positive-irrelevant : Irrelevant Positive
+  nonPositive? : Decidable NonPositive
+  nonPositive-irrelevant : Irrelevant NonPositive
+  negative? : Decidable Negative
+  negative-irrelevant : Irrelevant Negative
+  nonNegative? : Decidable NonNegative
+  nonNegative-irrelevant : Irrelevant NonNegative
   >⇒≢ : _>_ ⇒ _≢_
   ≰⇒≮ : _≰_ ⇒ _≮_
   <⇒≱ : _<_ ⇒ _≱_
@@ -659,6 +698,14 @@ Additions to existing modules
   ≄-apartnessRelation        : ApartnessRelation _ _ _
   ≄-isTightApartnessRelation : IsTightApartnessRelation _≃_ _≄_
   ≄-tightApartnessRelation   : TightApartnessRelation _ _ _
+  positive? : Decidable Positive
+  positive-irrelevant : Irrelevant Positive
+  nonPositive? : Decidable NonPositive
+  nonPositive-irrelevant : Irrelevant NonPositive
+  negative? : Decidable Negative
+  negative-irrelevant : Irrelevant Negative
+  nonNegative? : Decidable NonNegative
+  nonNegative-irrelevant : Irrelevant NonNegative
   +-stronglyCongruentˡ  : ∀ p → StronglyCongruent₁ _≄_ (p +_)
   +-stronglyCongruentʳ  : ∀ r → StronglyCongruent₁ _≄_ (_+ r)
   +-stronglyCongruent   : StronglyCongruent₂ _≄_ _+_
@@ -857,6 +904,18 @@ Additions to existing modules
   ≉-tight : Tight _≈_ _≉_
   ```
   has been redefined to reflect the change in the definition of `Tight`.
+
+* In `Relation.Nullary.Decidable.Core`:
+  ```agda
+  [¬A⇒B]⇒[A⊎B] : Dec A → (¬ A → B) → A ⊎ B
+  [A⇒B]⇒[¬A⊎B] : Dec A → (A → B) → ¬ A ⊎ B
+  ```
+
+* In `Relation.Nullary.Negation.Core`:
+  ```agda
+  [A⊎B]⇒[¬A⇒B] : A ⊎ B → ¬ A → B
+  [¬A⊎B]⇒[A⇒B] : ¬ A ⊎ B → A → B
+  ```
 
 * In `Relation.Unary`:
   ```agda
