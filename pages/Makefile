@@ -26,7 +26,7 @@ OWNER = $(patsubst https://github.com/%,%,$(patsubst %/agda-stdlib.git,%,$(shell
 # experimental
 
 # Released versions:
-# v2.4.1 (HTML pending)
+# v2.4.1
 # v2.4
 # v2.3
 # v2.2
