@@ -1,4 +1,4 @@
-# Usage: sh pages/REF-pages.sh
+# Usage: sh pages/ref-pages.sh
 
 # Script to generate and deploy a website for a single version of agda-stdlib
 

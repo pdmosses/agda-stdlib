@@ -26,7 +26,7 @@ OWNER = $(patsubst https://github.com/%,%,$(patsubst %/agda-stdlib.git,%,$(shell
 # experimental
 
 # Released versions:
-# v2.4.1 (HTML pending)
+# v2.4.1
 # v2.4
 # v2.3
 # v2.2
@@ -69,10 +69,6 @@ repo_url:  https://github.com/$(OWNER)/agda-stdlib/tree/$(BRANCH)
 extra:
   version:
     provider: mike
-
-plugins:
-  mike:
-    deploy_prefix: 'pages'
 endef
 
 # `make copy-html` copies HTML files for version REF from the gh-pages branch
