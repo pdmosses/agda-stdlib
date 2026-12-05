@@ -69,10 +69,6 @@ repo_url:  https://github.com/$(OWNER)/agda-stdlib/tree/$(BRANCH)
 extra:
   version:
     provider: mike
-
-plugins:
-  mike:
-    deploy_prefix: 'pages'
 endef
 
 # `make copy-html` copies HTML files for version REF from the gh-pages branch
