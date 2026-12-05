@@ -1,11 +1,21 @@
 # Agda-StdLib Pages
 
 !!! info
-    This ***prototype*** website lists the Agda Standard Library.[^updates]
+    This ***prototype*** website lists released and development versions of
+    the Agda Standard Library.
 
-[^updates]:
-    The `master` version of this website might not include recent updates to
-    the `master` branch of the [agda-stdlib repository].
+Each released version `N*` of this website was generated from the HTML files
+deployed to the official [agda-stdlib website] for the corresponding release
+`vN*` of the library.
+
+The current development versions `master` and `experimental` of this website
+were generated from the HTML files deployed by the CI on the official
+[agda-stdlib repository] on some push to the corresponding branch.
+
+!!! warning
+    The development versions of the library are likely to include some
+    changes that have not yet been incorporated in the development versions
+    of this website!
 
 Please report any [issues] with the website, including all relevant details. [Discussions]
 including queries, comments, and suggestions for improvement, are also welcome.
